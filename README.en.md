@@ -34,12 +34,12 @@ Weave separates **conversation from execution**, breaks execution into a **hando
 
 ```mermaid
 flowchart TB
-    You["You · 「开始工程」 or a code task"] --> Branch{"Capability check<br/>delegation available?"}
+    You["You · 「开始工程」 or a code task"] --> Branch["Capability check<br/>delegation available"]
 
     Branch -->|"No"| Single["Branch 1 · Front Desk removed<br/>Controller takes over, plays six roles in order"]
     Branch -->|"Yes"| FD
 
-    subgraph Front["Role 0 · Front Desk (always conversational)"]
+    subgraph Front["Role 0 · Front Desk"]
         FD["Takes the request · confirms project root<br/>Relays evidenced results · asks via cards when needed"]
     end
 
@@ -48,16 +48,16 @@ flowchart TB
         subgraph Roles["Six execution roles · ordered by handoff dependencies"]
             P["Product"] --> A["Architect"] --> D["Developer"] --> T["Tester"] --> R["Reviewer"] --> O["Ops"]
         end
-        G1{{"G1 · Acceptance"}}
-        G2{{"G2 · Design"}}
-        G3{{"G3 · Verification"}}
+        G1["G1 · Acceptance"]
+        G2["G2 · Design"]
+        G3["G3 · Verification"]
         CT --> P
         O --> CT
         P -.-> G1
         A -.-> G2
         T -.-> G3
-        CT -. decides with basis .-> G1
-        CT -. decides with basis .-> G2
+        CT -->|decides with basis| G1
+        CT -->|decides with basis| G2
     end
 
     FD -->|delegates| CT
@@ -65,8 +65,8 @@ flowchart TB
     FD --> You
     Single --> CT
 
-    CT --> MEM[("Project Memory<br/>conventions · decisions · history")]
-    MEM -. "reused next session" .-> FD
+    CT --> MEM["Project Memory<br/>conventions · decisions · history"]
+    MEM -->|reused next session| FD
 ```
 
 ## Core strengths
