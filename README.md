@@ -169,7 +169,7 @@ weave/
 ├── workflows/            # 编排流程：首次建库 / feature / bugfix / refactor / 多 agent…
 ├── languages/            # 语言规范：写码前读对应一篇
 ├── topics/               # 横切专题：安全 / 性能 / 并发 / API 设计…
-└── CHANGELOG.md / LICENSE
+└── LICENSE
 ```
 
 ## 常见问题

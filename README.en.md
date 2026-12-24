@@ -169,7 +169,7 @@ weave/
 ├── workflows/            # Orchestration: initial memory build / feature / bugfix / refactor / multi-agent…
 ├── languages/            # Language guides: read the matching one before coding
 ├── topics/               # Cross-cutting topics: security / performance / concurrency / API design…
-└── CHANGELOG.md / LICENSE
+└── LICENSE
 ```
 
 ## FAQ
